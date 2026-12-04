@@ -1,0 +1,55 @@
+"use client";
+import { useState } from "react";
+import Image from "next/image";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, Menu, Search, ShoppingBag, X } from "lucide-react";
+
+const collections = [
+ {name:"Golden Heritage",title:"Golden\\nHeritage",subtitle:"A study in timeless elegance.",desc:"A modern heirloom, shaped by the quiet confidence of classic craftsmanship. Made to move with you, season after season.",color:"#9a6847",deep:"#422b24",accent:"#d9ad7b",bag:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1400&q=90",model:"https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1100&q=90",product:"The Heritage Satchel",price:"$480",tag:"BESTSELLER"},
+ {name:"Sculpted in Form",title:"Sculpted\\nin Form",subtitle:"Every detail tells a story.",desc:"Sculptural lines meet tactile leather. An expressive silhouette with thoughtful details, designed to be noticed up close.",color:"#9e3458",deep:"#401c32",accent:"#e9a7b8",bag:"https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=1400&q=90",model:"https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1100&q=90",product:"The Atelier Top Handle",price:"$560",tag:"NEW ARRIVAL"},
+ {name:"The Modern Muse",title:"The Modern\\nMuse",subtitle:"A little wonder, every day.",desc:"A softer point of view. Warm cognac leather, considered proportions and an effortless attitude for everyday rituals.",color:"#a66c3d",deep:"#4a3023",accent:"#e2bd91",bag:"https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?auto=format&fit=crop&w=1400&q=90",model:"https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1100&q=90",product:"The Muse Shoulder Bag",price:"$420",tag:"LIMITED EDITION"}
+];
+const products = [
+ {name:"The Mini Muse",type:"Soft calfskin · Cognac",price:"$390",image:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=85",tag:"NEW"},
+ {name:"The Atelier",type:"Grained leather · Oxblood",price:"$560",image:"https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=85",tag:"BESTSELLER"},
+ {name:"The Everyday",type:"Nappa leather · Sand",price:"$440",image:"https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?auto=format&fit=crop&w=900&q=85",tag:""}
+];
+export default function Home(){
+ const [active,setActive]=useState(0),[menuOpen,setMenuOpen]=useState(false),[cart,setCart]=useState(0),[added,setAdded]=useState(""),[email,setEmail]=useState(""),[subscribed,setSubscribed]=useState(false);
+ const current=collections[active];
+ const change=(d:number)=>setActive((active+d+collections.length)%collections.length);
+ const add=(name:string)=>{setCart(v=>v+1);setAdded(name);window.setTimeout(()=>setAdded(""),1800)};
+ return <main>
+  <div className="announcement"><span>COMPLIMENTARY SHIPPING ON ORDERS OVER $300</span><span>A WORLD OF YOUR OWN ↗</span></div>
+  <header className="site-header">
+   <button className="mobile-menu icon-button" aria-label="Menu" onClick={()=>setMenuOpen(!menuOpen)}>{menuOpen?<X/>:<Menu/>}</button>
+   <a href="#" className="wordmark">BAGVERSE<span>®</span></a>
+   <nav className={menuOpen?"main-nav open":"main-nav"}><a href="#collections" onClick={()=>setMenuOpen(false)}>Collections</a><a href="#atelier" onClick={()=>setMenuOpen(false)}>The Atelier</a><a href="#journal" onClick={()=>setMenuOpen(false)}>Journal</a><a href="#about" onClick={()=>setMenuOpen(false)}>Our Story</a></nav>
+   <div className="header-actions"><button className="icon-button search-button" aria-label="Search"><Search size={17}/></button><a href="#newsletter" className="account-link">Sign in</a><button className="icon-button bag-button" aria-label="Shopping bag"><ShoppingBag size={17}/><span>{cart}</span></button></div>
+  </header>
+  <section className="hero" id="collections" style={{"--hero":current.color,"--hero-deep":current.deep,"--hero-accent":current.accent} as React.CSSProperties}>
+   <div className="hero-topline"><span>№ 0{active+1} — {current.name.toUpperCase()}</span><span>DESIGNED TO BE KEPT FOREVER</span></div>
+   <div className="hero-content">
+    <AnimatePresence mode="wait"><motion.div key={active} className="hero-copy" initial={{opacity:0,y:28}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-18}} transition={{duration:.65}}>
+     <p className="eyebrow">{current.name.toUpperCase()} / THE COLLECTION</p><h1>{current.title.split("\\n").map((line,i)=><span key={line}>{line}{i===0&&<br/>}</span>)}</h1>
+     <p className="hero-subtitle">{current.subtitle}</p><p className="hero-description">{current.desc}</p><a className="outline-link" href="#shop">Explore collection <span><ArrowUpRight size={16}/></span></a>
+    </motion.div></AnimatePresence>
+    <div className="hero-visual">
+     <motion.div className="silk-ribbon ribbon-one" animate={{x:[0,18,0],rotate:[-7,-3,-7]}} transition={{duration:9,repeat:Infinity,ease:"easeInOut"}}/>
+     <motion.div className="silk-ribbon ribbon-two" animate={{x:[0,-22,0],rotate:[5,1,5]}} transition={{duration:11,repeat:Infinity,ease:"easeInOut"}}/>
+     <AnimatePresence mode="wait"><motion.div key={"model-"+active} className="model-frame" initial={{opacity:0,scale:.94,x:30}} animate={{opacity:.65,scale:1,x:0}} exit={{opacity:0,scale:1.04,x:-20}} transition={{duration:.7}}><Image src={current.model} alt="BAGVERSE campaign model" fill priority sizes="(max-width:768px) 90vw,45vw"/></motion.div></AnimatePresence>
+     <motion.div className="hero-product" key={"bag-"+active} initial={{opacity:0,y:50,rotate:8}} animate={{opacity:1,y:0,rotate:-4}} transition={{delay:.25,duration:.8}}><Image src={current.bag} alt={current.product} fill sizes="(max-width:768px) 70vw,35vw"/></motion.div>
+     <div className="product-caption"><span className="caption-line"/><div><small>{current.tag}</small><strong>{current.product}</strong><span>{current.price}</span></div></div><div className="floating-seal"><span>100%</span><small>CONSIDERED<br/>CRAFT</small></div>
+    </div>
+   </div>
+   <div className="hero-bottom"><div className="slide-controls"><button onClick={()=>change(-1)} aria-label="Previous"><ArrowLeft size={17}/></button><span>0{active+1} <i>/</i> 0{collections.length}</span><button onClick={()=>change(1)} aria-label="Next"><ArrowRight size={17}/></button></div><div className="slide-progress">{collections.map((c,i)=><button key={c.name} onClick={()=>setActive(i)} className={i===active?"active":""} aria-label={"View "+c.name}/>)}</div><a href="#about" className="scroll-cue">SCROLL TO DISCOVER <ArrowDown size={13}/></a></div>
+  </section>
+  <section className="intro-strip" id="about"><span className="strip-kicker">THE BAGVERSE POINT OF VIEW</span><p>Not made for a moment.<br/><em>Made to become part of yours.</em></p><span className="strip-mark">✳</span></section>
+  <section className="craft-section" id="atelier"><div className="craft-image"><Image src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1400&q=90" alt="Leather handbag craftsmanship" fill sizes="50vw"/><span className="image-index">FIG. 01 — THE ART OF MAKING</span></div><div className="craft-copy"><p className="eyebrow dark">A QUIETER KIND OF LUXURY</p><h2>Beauty lives<br/>in the <em>details.</em></h2><p>From the first sketch to the final hand-finished edge, every BAGVERSE piece begins with intention. We choose beautiful materials, honour the hands behind the work, and leave room for a little individuality.</p><a href="#journal" className="text-link">Discover our craft <ArrowUpRight size={15}/></a><div className="craft-stamp"><span>BV</span><small>MADE WITH<br/>INTENTION</small></div></div></section>
+  <section className="shop-section" id="shop"><div className="section-heading"><div><p className="eyebrow dark">THE OBJECTS WE KEEP</p><h2>Considered <em>companions.</em></h2></div><a href="#shop" className="text-link">View all pieces <ArrowUpRight size={15}/></a></div><div className="product-grid">{products.map((p,i)=><motion.article className="product-card" key={p.name} initial={{opacity:0,y:35}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.2}} transition={{delay:i*.12,duration:.6}}><div className="product-photo"><Image src={p.image} alt={p.name} fill sizes="(max-width:700px) 90vw,30vw"/><span className="product-tag">{p.tag}</span><button className="quick-add" onClick={()=>add(p.name)}>{added===p.name?<><Check size={15}/> Added</>:<>Add to bag <ArrowUpRight size={14}/></>}</button></div><div className="product-meta"><div><h3>{p.name}</h3><p>{p.type}</p></div><strong>{p.price}</strong></div></motion.article>)}</div></section>
+  <section className="story-section"><div className="story-copy"><p className="eyebrow">A NOTE ON FOREVER</p><h2>Keep what<br/><em>moves you.</em></h2><p>We believe the best things don't ask for attention. They earn affection — through the places they go, the stories they hold, and the years they stay.</p><a href="#journal" className="outline-link light">Read our journal <span><ArrowUpRight size={16}/></span></a></div><div className="story-visual"><Image src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=90" alt="BAGVERSE editorial campaign" fill sizes="50vw"/><span>THE ART OF EVERYDAY</span></div></section>
+  <section className="newsletter" id="newsletter"><div><p className="eyebrow dark">LETTERS FROM BAGVERSE</p><h2>A little beauty<br/><em>in your inbox.</em></h2></div><form onSubmit={e=>{e.preventDefault();if(email.includes("@"))setSubscribed(true)}}><label htmlFor="email">Join us for new collections, stories and considered things.</label><div className="email-field"><input id="email" type="email" placeholder="Your email address" value={email} onChange={e=>setEmail(e.target.value)} required/><button type="submit" aria-label="Subscribe"><ArrowUpRight size={19}/></button></div>{subscribed&&<p className="success-message"><Check size={14}/> You're on the list. Welcome to BAGVERSE.</p>}</form></section>
+  <footer className="footer" id="journal"><div className="footer-top"><a href="#" className="wordmark footer-logo">BAGVERSE<span>®</span></a><p>Objects with a story.<br/>Made to carry yours.</p><div className="footer-links"><a href="#collections">Collections</a><a href="#atelier">Our craft</a><a href="#about">Our story</a><a href="#newsletter">Contact</a></div><div className="social-links"><a href="#journal">Instagram ↗</a><a href="#journal">Pinterest ↗</a></div></div><div className="footer-bottom"><span>© 2026 BAGVERSE STUDIO</span><span>MADE WITH INTENTION, CARRIED WITH LOVE.</span><a href="#top">BACK TO TOP ↑</a></div></footer>
+  <AnimatePresence>{added&&<motion.div className="toast" initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} exit={{opacity:0,y:20}}><Check size={16}/> {added} added to your bag</motion.div>}</AnimatePresence>
+ </main>;
+}

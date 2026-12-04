@@ -1,4 +1,9 @@
-import type { Metadata } from "next";
-import "./globals.css";
-export const metadata: Metadata = { title: "BAGVERSE — Carry Your Story", description: "A considered collection of timeless leather bags, crafted to be carried for years." };
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) { return <html lang="en"><body>{children}</body></html>; }
+export const metadata = { title: "BAGVERSE — Carry Your Story" };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  );
+}
